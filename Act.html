@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set 4</title>
+</head>
+
+<body>
+    <h1>Library Systems</h1>
+    <script>
+        function welcomeLibrary() {
+            console.log("Welcome to the Library!");
+        }
+
+        function booksInShelf() {
+            let fiction = 10;
+            let nonFiction = 7;
+            let total = fiction + nonFiction;
+            console.log("Total books in shelf:", total);
+        }
+
+
+        welcomeLibrary();
+        booksInShelf();
+
+        function borrowBook(title = "Untitled Book", days) {
+            console.log(`Borrowed "${title}" for ${days} days.`);
+        }
+
+
+        borrowBook("The Great Gatsby", 7);
+        borrowBook("1984", 14);
+        borrowBook(undefined, 5);
+
+        function lateFee(daysLate) {
+            return daysLate * 2;
+        }
+
+        let myFee = lateFee(3);
+        console.log("Late Fee:", myFee);
+
+        function isOverdue(daysBorrowed) {
+            return daysBorrowed > 14;
+        }
+
+        console.log("Is 10 days overdue?", isOverdue(10));
+        console.log("Is 20 days overdue?", isOverdue(20));
+
+
+        function multiplyPages(pagesPerDay, days) {
+            return pagesPerDay * days;
+        }
+
+        function readingProgress(pagesPerDay, days) {
+            let pages = multiplyPages(pagesPerDay, days);
+            let total = pages + 15;
+            return total;
+        }
+
+        console.log("Reading Progress:", readingProgress(30, 5));
+
+        let libraryName = "City Library";
+
+        function printLibrary() {
+            console.log("Library Name (global):", libraryName);
+            let section = "History";
+            console.log("Section (local):", section);
+        }
+
+        printLibrary();
+
+
+        try {
+            console.log(section);
+        } catch (error) {
+            console.log("Error logging 'section' outside function:", error.message);
+        }
+
+
+        console.log("Observation: Global variables can be accessed inside functions, but local variables (like 'section') cannot be accessed outside their function.");
+
+
+        console.log("Before declaration, hoisted variable:", libraryCard);
+        var libraryCard = "LC123";
+        console.log("After declaration:", libraryCard);
+    </script>
+</body>
+
+</html>
